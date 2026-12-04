@@ -1,0 +1,27 @@
+# systemd unit: always on, restarted on crash, starts at boot.
+#   sudo cp deploy/keeper.service /etc/systemd/system/ && sudo systemctl enable --now keeper
+#   journalctl -u keeper -f
+[Unit]
+Description=Keeper always-on agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=keeper
+WorkingDirectory=/opt/keeper
+EnvironmentFile=/etc/keeper.env
+# /etc/keeper.env (chmod 600): CLAUDE_CODE_OAUTH_TOKEN=... or ANTHROPIC_API_KEY=..., TELEGRAM_BOT_TOKEN=..., TELEGRAM_OWNER_ID=...
+ExecStart=/opt/keeper/.venv/bin/python -m keeper --brain claude run
+Restart=always
+RestartSec=3
+# SIGTERM lets the current turn finish; anything cut off is re-queued on the next start anyway
+KillSignal=SIGTERM
+TimeoutStopSec=120
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/keeper/state /opt/keeper/workspace
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,18 @@
+# docker compose up -d     (put secrets in .env next to this file; it is git-ignored)
+services:
+  keeper:
+    build: .
+    restart: unless-stopped            # always on: comes back after crashes and reboots
+    environment:
+      KEEPER_WEB_TOKEN: ${KEEPER_WEB_TOKEN}             # required: the dashboard listens beyond localhost
+      CLAUDE_CODE_OAUTH_TOKEN: ${CLAUDE_CODE_OAUTH_TOKEN:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_OWNER_ID: ${TELEGRAM_OWNER_ID:-}
+    command: ["python", "-m", "keeper", "--brain", "claude", "run"]
+    volumes:
+      - ./state:/app/state             # inbox, timers, outbox, approvals, memory: survives rebuilds
+      - ./workspace:/app/workspace
+      - ./config/keeper.docker.json:/app/config/keeper.json:ro
+    ports:
+      - "127.0.0.1:8770:8770"          # reach it over SSH or Tailscale, never the open internet

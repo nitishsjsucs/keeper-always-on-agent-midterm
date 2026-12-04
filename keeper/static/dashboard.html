@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeper - always-on agent</title>
+<link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">K</span><div><h1>Keeper</h1><p>an always-on personal agent harness</p></div></div>
+  <div class="pills" id="pills"></div>
+</header>
+<main>
+  <section class="col">
+    <div class="panel chat">
+      <h2><span class="dot web"></span>Talk to it <small>web channel</small></h2>
+      <div id="conversation" class="convo"></div>
+      <form id="send"><input id="text" autocomplete="off" placeholder="remind me in 1m to stretch"><button>Send</button></form>
+    </div>
+    <div class="panel">
+      <h2><span class="dot perm"></span>Permissions <small id="perm-count"></small></h2>
+      <div id="approvals"></div>
+    </div>
+  </section>
+  <section class="col">
+    <div class="panel grow">
+      <h2><span class="dot inbox"></span>Inbox <small id="inbox-count"></small></h2>
+      <div id="inbox" class="list"></div>
+    </div>
+    <div class="panel">
+      <h2><span class="dot timer"></span>Timers <small id="timer-count"></small></h2>
+      <div id="timers" class="list"></div>
+    </div>
+  </section>
+  <section class="col">
+    <div class="panel grow">
+      <h2><span class="dot outbox"></span>Outbox <small id="outbox-count"></small></h2>
+      <div id="outbox" class="list"></div>
+    </div>
+    <div class="panel">
+      <h2><span class="dot memory"></span>Memory <small>markdown files</small></h2>
+      <div id="memtabs" class="tabs"></div>
+      <pre id="memory"></pre>
+    </div>
+    <div class="panel grow">
+      <h2><span class="dot log"></span>Event log <small>every decision the harness made</small></h2>
+      <div id="events" class="list events"></div>
+    </div>
+  </section>
+</main>
+<script src="/dashboard.js"></script>
+</body>
+</html>

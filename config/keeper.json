@@ -1,0 +1,22 @@
+{
+  "home": "state",
+  "workspace": "workspace",
+  "persona": "config/persona.md",
+  "permissions": "config/permissions.json",
+
+  "brain": "scripted",
+  "model": "claude-opus-5-5",
+
+  "owners": {"console": ["owner"], "web": ["owner"], "file": ["owner"]},
+  "owner_default": ["console", "owner"],
+  "channels": ["console", "web", "file"],
+
+  "tick_seconds": 1.0,
+  "approval_wait_seconds": 60,
+  "session_idle_minutes": 60,
+  "history_turns": 3,
+  "tidy_when": "daily 03:00",
+
+  "web_host": "127.0.0.1",
+  "web_port": 8770
+}

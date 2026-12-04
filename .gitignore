@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+state/
+workspace/
+demo/state/
+demo/workspace/
+*.db
+*.db-wal
+*.db-shm
+.env

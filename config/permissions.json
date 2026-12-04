@@ -1,0 +1,22 @@
+{
+  "default": "ask",
+  "rules": [
+    {"tool": "send_message", "decision": "allow", "recipient_in": ["owner"], "reason": "messages to the owner are always fine"},
+    {"tool": "send_message", "decision": "ask", "reason": "messaging anyone other than the owner needs approval"},
+    {"tool": "set_timer|list_timers|cancel_timer|remember|recall", "decision": "allow", "reason": "the agent's own clock and notes"},
+    {"tool": "forget", "decision": "ask", "reason": "deleting memory needs approval"},
+
+    {"tool": "Read|Glob|Grep", "decision": "allow", "path_within": "workspace", "reason": "reading inside the workspace"},
+    {"tool": "Write|Edit", "decision": "allow", "path_within": "workspace", "reason": "editing inside the workspace"},
+    {"tool": "Read|Glob|Grep|Write|Edit", "decision": "deny", "path_outside": "workspace", "reason": "files outside the workspace are off limits"},
+
+    {"tool": "Bash", "decision": "deny", "command_regex": ["\\brm\\s+-[a-z]*r[a-z]*f", "\\bsudo\\b", "curl[^|]*\\|\\s*(ba)?sh", "\\bmkfs\\b", ">\\s*/dev/", "\\bshutdown\\b"], "reason": "destructive or privileged commands are never allowed"},
+    {"tool": "Bash", "decision": "allow", "command_prefix": ["ls", "pwd", "cat", "head", "tail", "wc", "grep", "find", "echo", "date", "python3", "git status", "git diff", "git log"], "reason": "read-only or local commands, no shell tricks"},
+    {"tool": "Bash", "decision": "ask", "reason": "any other shell command (network, installs, deletes) needs approval"},
+
+    {"tool": "WebFetch|WebSearch", "decision": "allow", "domain_in": ["docs.python.org", "en.wikipedia.org"], "reason": "trusted reference sites"},
+    {"tool": "WebFetch|WebSearch", "decision": "ask", "reason": "other web access needs approval"},
+
+    {"tool": "*", "decision": "deny", "reason": "tool not on the list"}
+  ]
+}

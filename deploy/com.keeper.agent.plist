@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- macOS launchd agent: always on while you are logged in, restarted if it dies.
+     Edit the two paths, then:
+       cp deploy/com.keeper.agent.plist ~/Library/LaunchAgents/
+       launchctl load ~/Library/LaunchAgents/com.keeper.agent.plist
+       tail -f /tmp/keeper.out -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.keeper.agent</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/path/to/keeper/.venv/bin/python</string>
+    <string>-m</string><string>keeper</string><string>run</string>
+  </array>
+  <key>WorkingDirectory</key><string>/path/to/keeper</string>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>/tmp/keeper.out</string>
+  <key>StandardErrorPath</key><string>/tmp/keeper.out</string>
+</dict>
+</plist>
