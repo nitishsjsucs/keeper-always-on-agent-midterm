@@ -38,24 +38,28 @@ A coding SDK such as Claude Code is brilliant for one run, and then it stops. An
 *around* the run. Keeper is that "around".
 
 ```mermaid
-flowchart LR
-    subgraph inputs[Inputs]
-        T[Telegram] --- W[Dashboard chat] --- C[CLI] --- F[Drop folder]
+flowchart TB
+    subgraph inputs[" Inputs "]
+        direction LR
+        T[Telegram] ~~~ W[Dashboard chat] ~~~ C[CLI] ~~~ F[Drop folder]
     end
-    G{{"ingest<br/>who is talking?<br/>control command?"}}
+    G{{"ingest: is it the owner? a control command?"}}
     I[(Inbox)]
     TM[(Timers)]
-    B["Brain<br/>Claude Agent SDK<br/>or any CLI agent"]
-    P{{Permissions<br/>policy + approvals}}
-    M[(Memory<br/>markdown files)]
+    B["Brain: Claude Agent SDK or any CLI agent"]
+    P{{"Permissions: policy + approvals"}}
+    M[(Memory files)]
     O[(Outbox)]
+    OUT["Telegram / Dashboard / Console / Webhook"]
     inputs --> G --> I
     TM -- "fires into" --> I
-    I -- "one turn at a time" --> B
+    I -- "worker: one turn at a time" --> B
     B -- "every tool call" --> P
-    P -- allowed --> M & TM & O
+    P -- allowed --> M
+    P -- allowed --> TM
+    P -- allowed --> O
     B -- "final answer" --> O
-    O -- "delivered with retries" --> outputs[Telegram / Dashboard / Console / Webhook]
+    O -- "ticker: delivered with retries" --> OUT
 ```
 
 | Piece | One-line job | File | Lines |
